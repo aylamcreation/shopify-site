@@ -1,0 +1,171 @@
+{% comment %}
+  AYLAM CRÉATION — Email de relance panier abandonné
+  À coller dans : Shopify Admin > Paramètres > Notifications > Panier abandonné
+  Objet : {% if customer.first_name != blank %}{{ customer.first_name }}, votre panier vous attend ✨{% else %}Votre panier AYLAM CRÉATION vous attend ✨{% endif %}
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Votre panier vous attend — AYLAM CRÉATION</title>
+  <style>
+    /* Reset */
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+    body { margin: 0; padding: 0; background-color: #faf8f5; font-family: Georgia, 'Times New Roman', serif; }
+    a { color: inherit; }
+
+    /* Responsive */
+    @media only screen and (max-width: 600px) {
+      .email-wrapper { width: 100% !important; }
+      .email-content { padding: 20px 16px !important; }
+      .product-image { width: 70px !important; height: 70px !important; }
+      .hero-title { font-size: 26px !important; }
+      .cta-button { padding: 14px 28px !important; font-size: 14px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#faf8f5;">
+
+  <!-- Wrapper -->
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#faf8f5;">
+    <tr>
+      <td align="center" style="padding: 30px 16px;">
+
+        <!-- Email card -->
+        <table class="email-wrapper" role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="max-width:600px;background-color:#ffffff;border-radius:4px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+
+          <!-- ═══ HEADER ═══ -->
+          <tr>
+            <td style="background-color:#1a1a1a;padding:32px 40px;text-align:center;">
+              <!-- Logo text -->
+              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:11px;letter-spacing:4px;color:#c8a96e;text-transform:uppercase;">Artisanat &amp; Création</p>
+              <h1 style="margin:8px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:28px;letter-spacing:3px;color:#ffffff;font-weight:normal;text-transform:uppercase;">AYLAM CRÉATION</h1>
+              <div style="width:40px;height:1px;background-color:#c8a96e;margin:14px auto 0;"></div>
+            </td>
+          </tr>
+
+          <!-- ═══ HERO ═══ -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#fdf6ed 0%,#faf0e6 100%);padding:48px 40px 36px;text-align:center;border-bottom:1px solid #f0e8dc;">
+              <p style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:2px;color:#c8a96e;text-transform:uppercase;">✦ Un moment de beauté vous attend ✦</p>
+              {% if customer.first_name != blank %}
+              <h2 class="hero-title" style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:normal;color:#1a1a1a;line-height:1.3;">{{ customer.first_name }}, <br />votre panier vous attend&nbsp;✨</h2>
+              {% else %}
+              <h2 class="hero-title" style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:normal;color:#1a1a1a;line-height:1.3;">Votre panier vous attend&nbsp;✨</h2>
+              {% endif %}
+              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#6b5e52;line-height:1.7;">Vous avez laissé quelque chose de spécial dans votre panier.<br />Ces créations artisanales vous ont été réservées.</p>
+            </td>
+          </tr>
+
+          <!-- ═══ BODY ═══ -->
+          <tr>
+            <td class="email-content" style="padding:36px 40px;">
+
+              <!-- ─── Produits ─── -->
+              <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:11px;letter-spacing:3px;color:#c8a96e;text-transform:uppercase;">Votre sélection</p>
+
+              {% for line_item in checkout.line_items %}
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom:12px;background:#faf8f5;border-radius:3px;overflow:hidden;">
+                <tr>
+                  {% if line_item.image %}
+                  <td style="width:90px;padding:14px 12px 14px 16px;vertical-align:middle;">
+                    <img class="product-image" src="{{ line_item.image | img_url: '200x200', crop: 'center' }}" width="90" height="90" alt="{{ line_item.title | escape }}" style="display:block;border-radius:2px;object-fit:cover;background:#ede8e1;" />
+                  </td>
+                  {% endif %}
+                  <td style="padding:14px 16px;vertical-align:middle;">
+                    <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#1a1a1a;font-weight:bold;">{{ line_item.title }}</p>
+                    {% if line_item.variant_title != blank and line_item.variant_title != 'Default Title' %}
+                    <p style="margin:0 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#9e8c7e;">{{ line_item.variant_title }}</p>
+                    {% endif %}
+                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#9e8c7e;">Qté&nbsp;: {{ line_item.quantity }}</p>
+                  </td>
+                  <td style="padding:14px 16px 14px 0;vertical-align:middle;text-align:right;white-space:nowrap;">
+                    <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#c8a96e;font-weight:bold;">{{ line_item.final_price | money }}</p>
+                  </td>
+                </tr>
+              </table>
+              {% endfor %}
+
+              <!-- ─── Séparateur ─── -->
+              <div style="border-top:1px solid #ede8e1;margin:24px 0;"></div>
+
+              <!-- ─── Totaux ─── -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                {% if checkout.discount_codes != blank %}
+                <tr>
+                  <td style="padding:4px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b5e52;">Code promo appliqué</td>
+                  <td style="padding:4px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b5e52;text-align:right;">
+                    {% for discount in checkout.discount_codes %}{{ discount.code }}{% unless forloop.last %}, {% endunless %}{% endfor %}
+                  </td>
+                </tr>
+                {% endif %}
+                <tr>
+                  <td style="padding:4px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b5e52;">Sous-total</td>
+                  <td style="padding:4px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b5e52;text-align:right;">{{ checkout.subtotal_price | money }}</td>
+                </tr>
+                {% if checkout.shipping_price > 0 %}
+                <tr>
+                  <td style="padding:4px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b5e52;">Livraison</td>
+                  <td style="padding:4px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b5e52;text-align:right;">{{ checkout.shipping_price | money }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td style="padding:4px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b5e52;">Livraison</td>
+                  <td style="padding:4px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b5e52;text-align:right;">Calculée à la commande</td>
+                </tr>
+                {% endif %}
+                <tr>
+                  <td style="padding:12px 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:16px;color:#1a1a1a;font-weight:bold;border-top:1px solid #ede8e1;">Total</td>
+                  <td style="padding:12px 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:16px;color:#c8a96e;font-weight:bold;text-align:right;border-top:1px solid #ede8e1;">{{ checkout.total_price | money }}</td>
+                </tr>
+              </table>
+
+              <!-- ─── CTA ─── -->
+              <div style="text-align:center;margin:36px 0 28px;">
+                <a class="cta-button" href="{{ checkout.abandoned_checkout_url }}" style="display:inline-block;background-color:#1a1a1a;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:16px 36px;border-radius:2px;">
+                  Finaliser ma commande
+                </a>
+                <p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#b0a090;">Ce lien expire sous 24 h</p>
+              </div>
+
+              <!-- ─── Message chaleureux ─── -->
+              <div style="background:#fdf6ed;border-left:3px solid #c8a96e;padding:18px 20px;border-radius:0 3px 3px 0;margin-top:8px;">
+                <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:14px;color:#6b5e52;line-height:1.7;font-style:italic;">
+                  "Chaque création AYLAM est façonnée avec amour et minutie. Votre commande sera préparée et expédiée avec le plus grand soin."
+                </p>
+                <p style="margin:10px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#9e8c7e;">— L'équipe AYLAM CRÉATION</p>
+              </div>
+
+            </td>
+          </tr>
+
+          <!-- ═══ FOOTER ═══ -->
+          <tr>
+            <td style="background-color:#1a1a1a;padding:28px 40px;text-align:center;">
+              <p style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:2px;color:#c8a96e;text-transform:uppercase;">AYLAM CRÉATION</p>
+              <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#888888;line-height:1.6;">
+                Des créations artisanales faites avec amour<br />
+                <a href="mailto:aylamcreation@gmail.com" style="color:#c8a96e;text-decoration:none;">aylamcreation@gmail.com</a>
+              </p>
+              <div style="width:30px;height:1px;background-color:#444444;margin:0 auto 14px;"></div>
+              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:10px;color:#666666;line-height:1.6;">
+                Vous recevez cet e-mail car vous avez commencé une commande sur
+                <a href="https://{{ shop.domain }}" style="color:#888888;text-decoration:none;">{{ shop.domain }}</a>.<br />
+                <a href="{{ checkout.abandoned_checkout_url }}" style="color:#888888;text-decoration:none;">Se désabonner</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <!-- /Email card -->
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
